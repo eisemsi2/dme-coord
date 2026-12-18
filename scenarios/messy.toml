@@ -1,0 +1,135 @@
+# MOCK WORLD. Every failure mode from the brief, in one week:
+# - suppliers that can't serve her (not taking new patients; no assignment)
+# - a supplier that says yes, then goes silent (Halsted)
+# - an order request that falls in a hole at the PCP office
+# - an order with the wrong billing code (K0003 instead of K0001)
+name = "messy"
+description = "Most things go wrong once; the system should still finish without a human."
+start = 2026-12-14T08:00:00-06:00
+
+# --- PCP office ---------------------------------------------------------------------------
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+fax = "(312) 555-0199"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Sunrise Family Medicine, this is Tanya at the front desk."
+persona = """
+You are Tanya, front desk. You have NO record of any request for a wheelchair order for
+Eleanor Martinez. Equipment (DME) orders are handled by Maria Lopez, the referral coordinator,
+who is out today. You will leave Maria a note. Orders usually take about 2 business days.
+You cannot fax anything yourself. The office fax number is (312) 555-0199.
+"""
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. You never got any note about Eleanor Martinez's
+wheelchair; it must have been lost. You can see Dr. Chen's verbal order for a wheelchair in
+the chart from her visit. You will have Dr. Chen sign the written order today and fax it back
+this afternoon, so 0 business days.
+"""
+sends_document = "order_wrong_code"
+document_delay_hours = 3
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. You saw the correction fax for Eleanor Martinez's
+wheelchair order. Dr. Chen is re-signing it with the right code; it will go out by tomorrow,
+1 business day.
+"""
+
+[[parties."(312) 555-0198".fax_reactions]]
+sends_document = "order_corrected"
+document_delay_hours = 20
+
+# --- Suppliers (only those in this list ever answer) ------------------------------------
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. You are NOT taking new Medicare patients right now (full until February);
+existing patients only. You do accept Medicare assignment and you do stock standard manual
+wheelchairs. You deliver across the North Side.
+"""
+
+[parties."(773) 555-0211"]
+name = "Prairie State Medical Supply"
+fax = "(773) 555-0212"
+
+[[parties."(773) 555-0211".calls]]
+answer = false
+
+[[parties."(773) 555-0211".calls]]
+greeting = "Prairie State Medical Supply, this is Luis."
+persona = """
+You are Luis. Yes, you are taking new Medicare patients. Yes, you accept Medicare assignment.
+You have three K0001 standard manual wheelchairs in stock. You deliver to all of Chicago,
+including 60625. You can deliver within 2 business days of getting the signed order.
+"""
+
+[[parties."(773) 555-0211".calls]]
+greeting = "Prairie State Medical Supply, this is Luis."
+persona = """
+You are Luis. You remember the care team's earlier call about Eleanor Martinez. The K0001
+standard manual wheelchair is still in stock and set aside. You will bill Medicare under
+HCPCS K0001. You can deliver on the second business day after today; give that weekday and
+date. Ask them to fax the signed order to your fax line, (773) 555-0212.
+"""
+
+[parties."(773) 555-0447"]
+name = "Belmont Medical Equipment"
+
+[[parties."(773) 555-0447".calls]]
+greeting = "Belmont Medical, this is Priya."
+persona = """
+You are Priya. You are taking new Medicare patients and you have standard manual wheelchairs
+(K0001) in stock. You deliver to 60625. But you do NOT accept Medicare assignment: the patient
+would pay you in full and get reimbursed by Medicare. You can deliver in 3 business days.
+"""
+
+[parties."(773) 555-0356"]
+name = "Halsted Home Health Supply"
+
+[[parties."(773) 555-0356".calls]]
+greeting = "Halsted Home Health, Dana speaking."
+persona = """
+You are Dana. Yes to everything: you take new Medicare patients, you accept assignment, you
+have a K0001 standard manual wheelchair in stock, and you deliver to 60625. Delivery in about
+3 business days once you have the signed order. Tell them to call back when they have it.
+"""
+
+[[parties."(773) 555-0356".calls]]
+answer = false   # ...and never picks up again.
+
+# --- Documents that arrive by fax -------------------------------------------------------
+
+[documents]
+order_wrong_code = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-16
+Item: Lightweight manual wheelchair
+HCPCS: K0003
+Quantity: 1
+Diagnosis: Difficulty walking (R26.2); mobility limitation in the home
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-16
+"""
+
+order_corrected = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME) - CORRECTED
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-17
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Diagnosis: Difficulty walking (R26.2); mobility limitation in the home
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-17
+"""

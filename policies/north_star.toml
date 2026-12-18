@@ -1,0 +1,12 @@
+# North star: no advocate in the loop. A human hears about the case only through escalations,
+# or when the caller agent promised something it should not have.
+name = "north star (fully agentic)"
+downgrade_on = ["caller_made_commitments"]
+
+[levels]
+screen_supplier = "agentic"
+request_order = "agentic"
+review_order_document = "agentic"
+send_order_correction = "agentic"
+handoff_to_supplier = "agentic"
+notify_patient = "agentic"

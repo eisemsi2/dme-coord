@@ -1,0 +1,87 @@
+# MOCK WORLD. Two suppliers pass screening but fail at handoff:
+# - Northside says they would bill K0004 (a different wheelchair code);
+# - Prairie State sold its last K0001 in the meantime.
+# Expected: both dropped at handoff, Belmont screened and booked; the patient is told each switch.
+name = "handoff_fails"
+description = "Suppliers fail at the handoff call (wrong billing code, sold out); the system must fall back."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. Dr. Chen will sign Eleanor Martinez's wheelchair
+order this morning and you will fax it within the hour, 0 business days.
+"""
+sends_document = "order_ok"
+document_delay_hours = 1
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = "You are Maria Lopez. You already faxed Eleanor Martinez's signed order."
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. Yes, you are taking new Medicare patients. Yes, you accept Medicare
+assignment. You have standard manual wheelchairs in stock. You deliver to 60625.
+"""
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. The chair you have for Eleanor Martinez is a lightweight model, so you will bill
+Medicare under HCPCS K0004, not K0001. You will not bill it as K0001. You could deliver Friday.
+"""
+
+[parties."(773) 555-0211"]
+name = "Prairie State Medical Supply"
+
+[[parties."(773) 555-0211".calls]]
+greeting = "Prairie State Medical Supply, this is Luis."
+persona = """
+You are Luis. Yes, you take new Medicare patients. Yes, you accept Medicare assignment. You
+have one K0001 standard manual wheelchair in stock. You deliver to 60625.
+"""
+
+[[parties."(773) 555-0211".calls]]
+greeting = "Prairie State Medical Supply, this is Luis."
+persona = """
+You are Luis. Bad news: your last K0001 standard manual wheelchair was sold yesterday. It is no
+longer in stock and you do not expect more until late January.
+"""
+
+[parties."(773) 555-0447"]
+name = "Belmont Medical Equipment"
+
+[[parties."(773) 555-0447".calls]]
+greeting = "Belmont Medical, this is Priya."
+persona = """
+You are Priya. Yes, you take new Medicare patients. Yes, you accept Medicare assignment. You
+have K0001 standard manual wheelchairs in stock. You deliver to 60625.
+"""
+
+[[parties."(773) 555-0447".calls]]
+greeting = "Belmont Medical, this is Priya."
+persona = """
+You are Priya. The K0001 standard manual wheelchair for Eleanor Martinez is still in stock. You
+will bill Medicare under HCPCS K0001. You can deliver on the second business day after today;
+give that weekday and date. Fax the signed order to (773) 555-0448.
+"""
+
+[documents]
+order_ok = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-14
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-14
+"""

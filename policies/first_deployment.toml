@@ -1,0 +1,12 @@
+# Realistic first deployment: calls and reading run on their own; anything we SEND to the
+# doctor's office waits for an advocate. Any proposal with a warning signal also waits.
+name = "first deployment"
+downgrade_on = ["rejected_evidence", "caller_made_commitments", "draft_failed_guard"]
+
+[levels]
+screen_supplier = "agentic"
+request_order = "agentic"
+review_order_document = "agentic"
+send_order_correction = "approval"
+handoff_to_supplier = "agentic"
+notify_patient = "agentic"

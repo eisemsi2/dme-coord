@@ -1,0 +1,32 @@
+# MOCK WORLD. The office always says the order is on its way and never sends it.
+# Expected: follow-up calls on schedule, then escalation "order unresponsive".
+name = "order_black_hole"
+description = "The PCP office keeps promising the order and never sends it; the system must escalate."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Sunrise Family Medicine, this is Tanya at the front desk."
+persona = """
+You are Tanya, front desk. Equipment orders are handled by Maria Lopez, the referral
+coordinator. You will pass the request to Maria. Orders usually take about 2 business days.
+"""
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Sunrise Family Medicine, this is Tanya at the front desk."
+persona = """
+You are Tanya, front desk. You see a note that Maria Lopez has the wheelchair order request for
+Eleanor Martinez. She is busy; it should go out in about 2 business days. You cannot check further.
+"""
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. Yes, you are taking new Medicare patients. Yes, you accept Medicare
+assignment. You have K0001 standard manual wheelchairs in stock. You deliver to 60625.
+"""

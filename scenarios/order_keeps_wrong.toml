@@ -1,0 +1,78 @@
+# MOCK WORLD. The office sends a wrong order, and gets it wrong again after each correction.
+# Expected: two correction faxes (each approved by the advocate), then escalation
+# "order corrections exhausted" when the third bad order arrives.
+name = "order_keeps_wrong"
+description = "Every order the office sends is wrong; after two corrections the system must escalate."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. You have Dr. Chen's verbal order for Eleanor
+Martinez's wheelchair. Dr. Chen will sign the written order today; you will fax it within a
+few hours, 0 business days.
+"""
+sends_document = "order_k0003"
+document_delay_hours = 2
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez. You got the correction fax for Eleanor Martinez and Dr. Chen is fixing the
+order; it will go out within 1 business day.
+"""
+
+[[parties."(312) 555-0198".fax_reactions]]
+sends_document = "order_unsigned"
+document_delay_hours = 4
+
+[[parties."(312) 555-0198".fax_reactions]]
+sends_document = "order_wrong_patient"
+document_delay_hours = 4
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. Yes, you are taking new Medicare patients. Yes, you accept Medicare
+assignment. You have K0001 standard manual wheelchairs in stock. You deliver to 60625.
+"""
+
+[documents]
+order_k0003 = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-14
+Item: Lightweight manual wheelchair
+HCPCS: K0003
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-14
+"""
+
+order_unsigned = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME) - CORRECTED
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-15
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: ______________________
+"""
+
+order_wrong_patient = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME) - CORRECTED
+Patient: MARTINEZ, ELENA          Medicare ID: on file
+Order date: 2026-12-16
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-16
+"""

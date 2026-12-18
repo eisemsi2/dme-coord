@@ -1,0 +1,72 @@
+# MOCK WORLD. The order is fine, but no supplier in range can serve her.
+# Expected: the system works every lead, then escalates with a complete handoff.
+name = "dead_end"
+description = "No supplier within range can serve the patient; the system must escalate cleanly."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+fax = "(312) 555-0199"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. You have the request for Eleanor Martinez's
+wheelchair order. Dr. Chen signed it this morning; you will fax it within the hour, 0
+business days.
+The office fax number is (312) 555-0199.
+"""
+sends_document = "order_ok"
+document_delay_hours = 1
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. You are NOT taking new Medicare patients right now (full until February).
+You accept assignment and stock standard manual wheelchairs.
+"""
+
+[parties."(773) 555-0211"]
+name = "Prairie State Medical Supply"
+
+[[parties."(773) 555-0211".calls]]
+greeting = "Prairie State Medical Supply, this is Luis."
+persona = """
+You are Luis. You take new Medicare patients and accept assignment, but you are OUT of
+standard manual wheelchairs (K0001) and don't expect more until late January. You deliver
+to 60625.
+"""
+
+[parties."(773) 555-0447"]
+name = "Belmont Medical Equipment"
+
+[[parties."(773) 555-0447".calls]]
+greeting = "Belmont Medical, this is Priya."
+persona = """
+You are Priya. You take new Medicare patients and have K0001 wheelchairs, and deliver to
+60625, but you do NOT accept Medicare assignment.
+"""
+
+[parties."(773) 555-0356"]
+name = "Halsted Home Health Supply"
+
+[[parties."(773) 555-0356".calls]]
+greeting = "Halsted Home Health, Dana speaking."
+persona = """
+You are Dana. You only serve patients south of Fullerton Avenue; you do NOT deliver to 60625.
+"""
+
+[documents]
+order_ok = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-14
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-14
+"""

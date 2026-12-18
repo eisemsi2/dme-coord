@@ -1,0 +1,11 @@
+# Where we are today: the system does the work, an advocate signs off on every result.
+name = "today (advocate approves everything)"
+downgrade_on = []
+
+[levels]
+screen_supplier = "approval"
+request_order = "approval"
+review_order_document = "approval"
+send_order_correction = "approval"
+handoff_to_supplier = "approval"
+notify_patient = "approval"

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+runs/
+.env
+.DS_Store
+docs/adr/
+docs/open-questions.md
+docs/roadmap.md
+docs/writeup.md

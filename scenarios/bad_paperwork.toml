@@ -1,0 +1,70 @@
+# MOCK WORLD. The first order is unsigned and its NPI fails the check digit. After one
+# correction fax the office sends a valid order.
+# Expected: one correction (approved by the advocate), then delivery booked.
+name = "bad_paperwork"
+description = "The first order is unsigned with a bad NPI; one correction should fix it."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. You will send Eleanor Martinez's wheelchair order
+within a couple of hours, 0 business days.
+"""
+sends_document = "order_unsigned_bad_npi"
+document_delay_hours = 2
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez. You got the correction fax; Dr. Chen is signing the fixed order and it goes
+out within 1 business day.
+"""
+
+[[parties."(312) 555-0198".fax_reactions]]
+sends_document = "order_fixed"
+document_delay_hours = 5
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. Yes, you are taking new Medicare patients. Yes, you accept Medicare
+assignment. You have K0001 standard manual wheelchairs in stock. You deliver to 60625.
+"""
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. The K0001 standard manual wheelchair for Eleanor Martinez is still in stock.
+You will bill Medicare under HCPCS K0001. You can deliver on the second business day after
+today; give that weekday and date. Fax the signed order to (773) 555-0289.
+"""
+
+[documents]
+order_unsigned_bad_npi = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-14
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567890
+Signature: ______________________
+"""
+
+order_fixed = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME) - CORRECTED
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-15
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-15
+"""

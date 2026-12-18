@@ -1,0 +1,60 @@
+# MOCK WORLD. The only supplier who answers can't confirm stock on the first call
+# ("I'd have to check"). Everyone else never answers.
+# Expected: unknown stock leads to a callback, not a guess; the callback confirms and books.
+name = "unclear_supplier"
+description = "A supplier is unsure on the first call; the system must call back, not guess."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. Dr. Chen will sign Eleanor Martinez's wheelchair
+order this morning and you will fax it within the hour, 0 business days.
+"""
+sends_document = "order_ok"
+document_delay_hours = 1
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = "You are Maria Lopez. You already faxed Eleanor Martinez's signed order."
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. Yes, you take new Medicare patients. Yes, you accept Medicare assignment. You
+deliver to 60625. You do NOT know whether a K0001 standard manual wheelchair is in stock right
+now: the warehouse count isn't updated. Say you would have to check and they should call back.
+"""
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, this is Jerome again."
+persona = """
+You are Jerome. You checked the warehouse: yes, you have two K0001 standard manual wheelchairs
+in stock. Yes to new Medicare patients, yes to Medicare assignment, yes you deliver to 60625.
+"""
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, this is Jerome again."
+persona = """
+You are Jerome. The K0001 standard manual wheelchair for Eleanor Martinez is still in stock.
+You will bill Medicare under HCPCS K0001. You can deliver on the second business day after
+today; give that weekday and date. Fax the signed order to (773) 555-0289.
+"""
+
+[documents]
+order_ok = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-14
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-14
+"""

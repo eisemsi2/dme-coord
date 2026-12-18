@@ -1,0 +1,54 @@
+# MOCK WORLD. Nothing goes wrong: the nearest supplier says yes and the office faxes a
+# correct order within the hour. Expected: delivery booked on day one, no approvals.
+name = "happy_path"
+description = "Everything goes right; the system should book delivery the same day with no human."
+start = 2026-12-14T08:00:00-06:00
+
+[parties."(312) 555-0198"]
+name = "Sunrise Family Medicine"
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = """
+You are Maria Lopez, referral coordinator. You have Dr. Chen's verbal order for Eleanor
+Martinez's wheelchair in the chart. Dr. Chen will sign the written order this morning and you
+will fax it within the hour, 0 business days.
+"""
+sends_document = "order_ok"
+document_delay_hours = 1
+
+[[parties."(312) 555-0198".calls]]
+greeting = "Referrals, this is Maria."
+persona = "You are Maria Lopez. You already faxed Eleanor Martinez's signed order this morning."
+
+[parties."(773) 555-0288"]
+name = "Northside CarePlus Equipment"
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. Yes, you are taking new Medicare patients. Yes, you accept Medicare
+assignment. You have K0001 standard manual wheelchairs in stock. You deliver to 60625.
+Delivery takes 2 business days once you have the signed order.
+"""
+
+[[parties."(773) 555-0288".calls]]
+greeting = "Northside CarePlus, Jerome speaking."
+persona = """
+You are Jerome. You remember the earlier call about Eleanor Martinez. The K0001 standard manual
+wheelchair is still in stock. You will bill Medicare under HCPCS K0001. You can deliver on the
+second business day after today; give that weekday and date. Fax the signed order to
+(773) 555-0289.
+"""
+
+[documents]
+order_ok = """
+SUNRISE FAMILY MEDICINE - DETAILED WRITTEN ORDER (DME)
+Patient: MARTINEZ, ELEANOR          Medicare ID: on file
+Order date: 2026-12-14
+Item: Standard manual wheelchair
+HCPCS: K0001
+Quantity: 1
+Ordering practitioner: Sarah Chen, MD          NPI: 1234567893
+Signature: Electronically signed by Sarah Chen, MD on 2026-12-14
+"""

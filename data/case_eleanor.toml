@@ -1,0 +1,20 @@
+# Intake record from the brief. The visit is 3 days before the scenarios' start (Mon Dec 14).
+case_id = "eleanor-martinez"
+visit_date = "2026-12-11"
+care_team_fax = "(312) 555-0100"   # MOCK: our own fax line
+
+[patient]
+name = "Eleanor Martinez"
+age = 72
+address = "4821 N Damen Ave, Apt 2B, Chicago, IL 60625"
+zip_code = "60625"
+medicare_plan = "Original Medicare (Part B), no supplemental plan"
+
+[practitioner]
+name = "Dr. Sarah Chen"
+practice = "Sunrise Family Medicine"
+phone = "(312) 555-0198"
+
+[equipment]
+hcpcs = "K0001"
+description = "Standard manual wheelchair"
